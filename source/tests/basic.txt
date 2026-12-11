@@ -1,0 +1,42 @@
+# Cormorant Gridsheet smoke script (tests/basic.txt).
+# Expected output for each printing command is in the comment right above it.
+# Run: node dist/main.js --script tests/basic.txt
+
+set A1 10
+set B1 =A1*2
+# -> 20
+get B1
+set C1 =SUM(A1:B1)&"!"
+# -> 30!
+get C1
+copy A1 A2
+# -> 10
+get A2
+set D1 =IF(A1>5,"big","small")
+# -> big
+get D1
+# -> 40
+eval =A1+A2+B1
+set E1 =E2
+set E2 =E1
+# -> #CYCLE!
+get E1
+set E3 =E1&"?"
+# -> #CYCLE!
+get E3
+clear E2
+# -> 0
+get E1
+# -> A1 B1
+deps C1
+get A1:B1
+# -> 10,20
+set F1 =ZZZ1+1
+# -> #REF!
+get F1
+# -> #ERROR 37
+set F2 05
+# -> A1
+deps D1
+# -> -
+deps Z99
