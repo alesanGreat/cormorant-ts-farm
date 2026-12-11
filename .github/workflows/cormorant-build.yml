@@ -51,6 +51,7 @@ jobs:
           set -euo pipefail
           node --version
           npm install -g typescript@5 >/dev/null 2>&1
+          npm install --no-save --no-package-lock @types/node@20 >/dev/null 2>&1
           tsc -p tsconfig.json
 
       - name: Selftest
